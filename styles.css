@@ -1,0 +1,122 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Хедер */
+header {
+  display: flex;
+  justify-content: space-between; /* лого зліва, меню справа */
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 40px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  margin-left: auto; /* меню вправо */
+}
+
+nav a {
+  text-decoration: none;
+  color: purple;
+  font-weight: 500;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a:visited {
+  color: green;
+}
+
+/* Мета магазину */
+.goal {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 30px;
+  background: #fafafa;
+}
+
+/* Загальна інформація */
+.info {
+  margin: 30px;
+}
+
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  transition: transform 0.3s ease;
+}
+
+table, th, td {
+  border: 1px solid #333;
+  padding: 10px;
+  text-align: center;
+}
+
+table:hover {
+  transform: translateY(-2%);
+}
+
+/* Контакти */
+.contacts {
+  margin: 30px;
+  user-select: text;
+  transition: background 0.3s ease, font-size 0.3s ease;
+}
+
+.contacts.emphasized {
+  background: #fff3b0;   /* м’який фон */
+  font-size: 110%;       /* +10% */
+  font-weight: bold;
+}
+
+/* Обгортка каталогу */
+.catalog-container {
+  max-width: 1200px;   /* ширина каталогу */
+  margin: 0 auto;      /* по центру */
+  padding: 0 30px;     /* відступи зліва і справа */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;           /* відстань між товарами */
+}
+
+/* Картка товару */
+.product {
+  border: 1px solid darkgreen;
+  border-top-style: dotted;
+  padding: 15px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+  background: #fff;
+}
+
+.product h3 {
+  font-style: italic;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.product img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  filter: none;
+  transition: filter 0.5s ease;
+}
+
+.product img:hover {
+  filter: sepia(80%) grayscale(50%) contrast(120%);
+}
+

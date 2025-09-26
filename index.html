@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartShop — Головна</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div class="logo">
+      <img src="assets/logo.svg" alt="SmartShop Logo" />
+    </div>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="reviews.html">Відгуки про товар</a>
+      <a href="feedback.html">Зворотний зв’язок</a>
+    </nav>
+  </header>
+
+  <!-- Вітання -->
+  <h2>👋 Вітаємо у SmartShop!</h2>
+
+  <!-- Мета магазину -->
+  <section class="goal">
+    <h3>Мета магазину</h3>
+    <p>Надавати якісний сервіс онлайн-продажу одягу з швидкою доставкою та прозорими умовами.</p>
+    <ol>
+      <li>Забезпечити зручний пошук і фільтрацію товарів.</li>
+      <li>Надати детальні описи і чесні фото продукції.</li>
+      <li>Гарантувати безпечну оплату та підтримку клієнтів.</li>
+    </ol>
+  </section>
+
+  <!-- Загальна інформація -->
+  <section class="info">
+    <h3>Загальна інформація про товар</h3>
+    <table>
+      <tr>
+        <th>Тип</th>
+        <th>Категорії</th>
+        <th>Розміри</th>
+        <th>Матеріали</th>
+        <th>Ціновий діапазон</th>
+      </tr>
+      <tr>
+        <td>Одяг</td>
+        <td>Футболки, худі, джинси, сукні, сумки, жакети </td>
+        <td>XS–XXL</td>
+        <td>Бавовна, поліестер, шерсть, денім</td>
+        <td>37000–115000 грн</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Контакти -->
+  <section class="contacts" id="contacts">
+    <h3>Контакти</h3>
+    <p>
+      Адреса: м. Київ, вул. Прикладна, 10 <br>
+      Телефони: +38 (050) 000-00-00, +38 (067) 000-00-00
+    </p>
+    <a href="#">Перейти у власний кабінет</a> |
+    <a href="#">Зареєструватись</a>
+  </section>
+
+  <!-- Скрипт для підсилення після виділення -->
+  <script>
+    (function () {
+      const contacts = document.getElementById('contacts');
+      let timer;
+
+      document.addEventListener('selectionchange', () => {
+        if (!contacts) return;
+        const sel = document.getSelection();
+        const within = sel && sel.rangeCount && contacts.contains(sel.anchorNode) && !sel.isCollapsed;
+
+        contacts.classList.remove('emphasized');
+        clearTimeout(timer);
+
+        if (within) {
+          timer = setTimeout(() => contacts.classList.add('emphasized'), 2000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
