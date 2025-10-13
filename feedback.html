@@ -2,67 +2,124 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Зворотній зв’язок - SmartShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartShop — Зворотний зв’язок</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- Узкое, центрированное полотно формы + аккуратное выравнивание чекбокса -->
+  <style>
+    main { display:flex; flex-direction:column; align-items:center; }
+    .form-wrap {
+  width:100%;
+  max-width:700px;      /* немного шире */
+  padding:40px 50px;    /* внутренние отступы — больше белого поля */
+  box-sizing:border-box;
+}
+    .contact-info {
+  width:100%;
+  max-width:700px;       /* трохи ширше */
+  padding:40px 50px;     /* внутрішній відступ — більше білого поля */
+  box-sizing:border-box;
+  margin-top:40px;
+}
+    .consent { display:flex; align-items:center; gap:10px; margin-top:8px; }
+    .consent input[type="checkbox"] { width:18px; height:18px; }
+    .consent span { line-height:1.4; }
+  </style>
 </head>
 <body>
-  <header>
-  <div class="logo">
-    <img src="assets/logo.svg" alt="SmartShop Logo" />
+<header>
+  <div class="container header-row">
+    <div class="logo"><img src="assets/logo.svg" alt="SmartShop"></div>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="reviews.html">Відгуки про товар</a>
+      <a href="feedback.html" class="active">Зворотний зв’язок</a>
+    </nav>
   </div>
-  <nav>
-    <a href="index.html">Головна</a>
-    <a href="catalog.html">Каталог</a>
-    <a href="reviews.html">Відгуки про товар</a>
-    <a href="feedback.html">Зворотний зв’язок</a>
-  </nav>
 </header>
 
+<main>
+  <section class="section panel form-wrap">
+    <h1>Форма зворотного зв’язку</h1>
+    <p class="muted">Заповніть форму нижче, і ми зв’яжемось із вами найближчим часом.</p>
 
-  <main>
-    <h2>Зворотній зв’язок</h2>
-    <form>
+    <form action="#" method="post">
+      <!-- Персональна інформація -->
       <fieldset>
-        <legend>Персональна інформація</legend>
+        <legend><b>Персональна інформація</b></legend>
 
-        <label for="name">Прізвище та ім’я:</label>
-        <input type="text" id="name" name="name" required><br><br>
+        <div class="field">
+          <label>Прізвище та ім’я</label>
+          <input type="text" name="fullname" placeholder="Введіть ваше ім’я та прізвище" required>
+        </div>
 
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" required><br><br>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </div>
 
-        <label for="age">Вік:</label>
-        <input type="number" id="age" name="age" min="10" max="120"><br><br>
+        <div class="field">
+          <label>Вік</label>
+          <input type="number" name="age" min="10" max="120" placeholder="Введіть ваш вік" required>
+        </div>
 
-        <label for="education">Освіта:</label>
-        <select id="education" name="education">
-          <option value="" disabled selected>Оберіть освіту</option>
-          <option value="full">Повна</option>
-          <option value="partial">Неповна</option>
-          <option value="secondary">Середня</option>
-        </select><br><br>
+        <div class="field">
+          <label>Освіта</label>
+          <select name="education" required>
+            <option value="" selected disabled>Оберіть рівень освіти</option>
+            <option>Повна</option>
+            <option>Неповна</option>
+            <option>Вища</option>
+            <option>Професійна</option>
+          </select>
+        </div>
       </fieldset>
 
-      <label for="purpose">Мета зворотного зв’язку:</label>
-      <select id="purpose" name="purpose">
-        <option value="" disabled selected>Оберіть мету</option>
-        <option value="cooperation">Співпраця</option>
-        <option value="complaint">Скарга</option>
-        <option value="question">Запитання</option>
-      </select><br><br>
+      <!-- Мета зворотного зв’язку -->
+      <div class="field">
+        <label>Мета зворотного зв’язку</label>
+        <select name="purpose" required>
+          <option value="" selected disabled>Оберіть мету</option>
+          <option>Співпраця</option>
+          <option>Скарга на порушення права власності</option>
+          <option>Пропозиція</option>
+          <option>Наявність помилки</option>
+        </select>
+      </div>
 
-      <label for="details">Детально:</label><br>
-      <textarea id="details" name="details" rows="4" cols="50"></textarea><br><br>
+      <!-- Детально -->
+      <div class="field">
+        <label>Детально</label>
+        <textarea name="details" rows="5" maxlength="400"
+          placeholder="Опишіть ситуацію або пропозицію..." required
+          style="resize:none;max-height:160px;"></textarea>
+        <small class="muted">* Максимум 400 символів</small>
+      </div>
 
-      <label>
+      <!-- Згода: текст рядом с галочкой -->
+      <label class="consent">
         <input type="checkbox" required>
-        Даю згоду на обробку інформації
-      </label><br><br>
+        <span>Погоджуюсь на обробку персональних даних</span>
+      </label>
 
-      <button type="submit">Відправити</button>
+      <button type="submit" class="btn" style="margin-top:14px;">Надіслати</button>
     </form>
+  </section>
 
-    <p><a href="index.html">Назад на головну</a></p>
-  </main>
+  <!-- Контакти нижче -->
+  <section class="section panel contact-info">
+    <h2>Наші контакти</h2>
+    <p class="muted">Якщо питання термінове — зв’яжіться з нами безпосередньо:</p>
+    <div style="margin-top:12px;line-height:1.7;">
+      <div>Телефон: <b>+380 77 777 77 77</b></div>
+      <div>Email: <b>support@smartshop13.example</b></div>
+      <div>Графік: <b>Пн–Пт 09:00–18:00</b></div>
+      <div>Адреса: <b>м. Київ</b></div>
+    </div>
+  </section>
+</main>
+
+<footer>© SmartShop13, 2025</footer>
 </body>
 </html>

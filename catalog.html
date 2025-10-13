@@ -2,103 +2,237 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>SmartShop — Каталог</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartShop — Каталог товарів</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* --- Фіксований верхній блок --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- Меню, як у index.html і feedback.html --- */
+    nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+    }
+
+    nav a:visited {
+      color: #000;
+    }
+
+    /* --- Основна частина --- */
+    main {
+      margin-top: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-align: center;
+      color: #043d2c;
+    }
+
+    /* --- Сітка каталогу --- */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 0 20px 40px;
+      box-sizing: border-box;
+    }
+
+    /* --- Рамка товару --- */
+    .product-card {
+      background: #fff;
+      border: 2px solid #064b32;
+      border-top: 2px dotted #064b32;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    /* --- Фото товару + ефект старовинного фото --- */
+    .product-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: filter 0.5s ease;
+    }
+
+    .product-card img:hover {
+      filter: sepia(0.8) contrast(1.1) brightness(0.9);
+    }
+
+    /* --- Інформація про товар --- */
+    .product-info {
+      padding: 15px 18px 20px;
+      text-align: left;
+    }
+
+    .product-info h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #043d2c;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .product-info ul {
+      list-style-type: disc;
+      margin: 0;
+      padding-left: 20px;
+      color: #222;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .product-info p.price {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #064b32;
+      font-size: 1.05rem;
+    }
+  </style>
 </head>
 <body>
-  <!-- Шапка -->
-  <header>
+
+<header>
+  <div class="container header-row">
     <div class="logo">
-      <img src="assets/logo.svg" alt="SmartShop Logo" />
+      <img src="assets/logo.svg" alt="SmartShop" style="height:48px;">
     </div>
     <nav>
       <a href="index.html">Головна</a>
-      <a href="catalog.html">Каталог</a>
+      <a href="catalog.html" class="active">Каталог</a>
       <a href="reviews.html">Відгуки про товар</a>
       <a href="feedback.html">Зворотний зв’язок</a>
     </nav>
-  </header>
-
-  <h2>Каталог товарів</h2>
-
-  <div class="catalog-container">
-    <section class="product">
-      <img src="assets/tshirt.jpg" alt="Футболка Vetements">
-      <h3>Футболка Vetements</h3>
-      <p>Країна: Франція</p>
-      <ul>
-        <li>Розміри: XS–XL</li>
-        <li>Колір: чорний</li>
-        <li>Матеріал: 100% бавовна</li>
-        <li>Сезон: літо</li>
-        <li>Ціна: 37 000 грн</li>
-      </ul>
-    </section>
-
-    <section class="product">
-      <img src="assets/hoodie.jpg" alt="Худі Vetements">
-      <h3>Худі Vetements</h3>
-      <p>Країна: Франція</p>
-      <ul>
-        <li>Розміри: XS–XXL</li>
-        <li>Колір: світло-сірий</li>
-        <li>Матеріал: 100% бавовна</li>
-        <li>Сезон: демісезон</li>
-        <li>Ціна: 50 000 грн</li>
-      </ul>
-    </section>
-
-    <section class="product">
-      <img src="assets/dress.jpg" alt="Плаття Vetements">
-      <h3>Плаття Vetements</h3>
-      <p>Країна: Франція</p>
-      <ul>
-        <li>Розміри: XS–L</li>
-        <li>Колір: чорний</li>
-        <li>Матеріал: віскоза 95%, еластан 5%</li>
-        <li>Сезон: всесезон</li>
-        <li>Ціна: 60 000 грн</li>
-      </ul>
-    </section>
-
-    <section class="product">
-      <img src="assets/jeans.jpg" alt="Джинси Vetements">
-      <h3>Джинси Vetements</h3>
-      <p>Країна: Франція</p>
-      <ul>
-        <li>Розміри: W26–W32</li>
-        <li>Колір: індиго (синій)</li>
-        <li>Матеріал: денім, 100% бавовна</li>
-        <li>Сезон: демісезон</li>
-        <li>Ціна: 85 000 грн</li>
-      </ul>
-    </section>
-
-    <section class="product">
-      <img src="assets/jacket.jpg" alt="Піджак">
-      <h3>Піджак</h3>
-      <p>Країна: Італія</p>
-      <ul>
-        <li>Розміри: 46–52 (EU)</li>
-        <li>Колір: графіт</li>
-        <li>Матеріал: 100% вовна, підкладка — віскоза</li>
-        <li>Сезон: осінь</li>
-        <li>Ціна: 85 000 грн</li>
-      </ul>
-    </section>
-
-    <section class="product">
-      <img src="assets/bag.jpg" alt="Сумка Maison Margiela">
-      <h3>Сумка Maison Margiela</h3>
-      <p>Країна: Італія</p>
-      <ul>
-        <li>Розмір: one size (≈ 32×25×13 см)</li>
-        <li>Колір: чорний</li>
-        <li>Матеріал: натуральна шкіра</li>
-        <li>Сезон: універсальна</li>
-        <li>Ціна: 115 000 грн</li>
-      </ul>
-    </section>
   </div>
+</header>
+
+<main>
+  <h1>Каталог товарів</h1>
+
+  <div class="catalog-grid">
+
+    <div class="product-card">
+      <img src="assets/tshirt.jpg" alt="Футболка Vetements">
+      <div class="product-info">
+        <h3>Футболка Vetements</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Розміри: XS–XL</li>
+          <li>Колір: чорний</li>
+          <li>Матеріал: 100% бавовна</li>
+          <li>Сезон: літо</li>
+        </ul>
+        <p class="price">Ціна: 67 000 грн</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/hoodie.jpg" alt="Худі Vetements">
+      <div class="product-info">
+        <h3>Худі Vetements</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Розміри: XS–XXL</li>
+          <li>Колір: світло-сірий</li>
+          <li>Матеріал: 100% бавовна</li>
+          <li>Сезон: демісезон</li>
+        </ul>
+        <p class="price">Ціна: 80 000 грн</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/dress.jpg" alt="Плаття Vetements">
+      <div class="product-info">
+        <h3>Плаття Vetements</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Розміри: XS–L</li>
+          <li>Колір: чорний</li>
+          <li>Матеріал: віскоза 95%, еластан 5%</li>
+          <li>Сезон: всесезон</li>
+        </ul>
+        <p class="price">Ціна: 60 000 грн</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/jeans.jpg" alt="Джинси Vetements">
+      <div class="product-info">
+        <h3>Джинси Vetements</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Розміри: W26–W32</li>
+          <li>Колір: індиго (синій)</li>
+          <li>Матеріал: денім, 100% бавовна</li>
+          <li>Сезон: демісезон</li>
+        </ul>
+        <p class="price">Ціна: 85 000 грн</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/bag.jpg" alt="Сумка Maison Margiela">
+      <div class="product-info">
+        <h3>Сумка Maison Margiela</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Матеріал: натуральна шкіра</li>
+          <li>Колір: чорний</li>
+          <li>Розмір: 40×60</li>
+        </ul>
+        <p class="price">Ціна: 72 000 грн</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/jacket.jpg" alt="Жакет Vetements">
+      <div class="product-info">
+        <h3>Жакет Vetements</h3>
+        <ul>
+          <li>Країна: Франція</li>
+          <li>Розміри: 36–44</li>
+          <li>Матеріал: 100% бавовна</li>
+          <li>Сезон: весна–осінь</li>
+        </ul>
+        <p class="price">Ціна: 73 000 грн</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>© SmartShop13, 2025</footer>
 </body>
 </html>
