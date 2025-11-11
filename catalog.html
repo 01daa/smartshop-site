@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartShop — Каталог товарів</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container header-row">
+    <a class="logo" href="index.html"><img src="assets/logo.svg" alt="SmartShop"></a>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a class="active" href="catalog.html">Каталог</a>
+      <a href="reviews.html">Відгуки про товар</a>
+      <a href="feedback.html">Зворотній зв’язок</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <h1>Каталог товарів</h1>
+
+  <div class="catalog-toolbar">
+    <input id="catalog-search" class="search-input" type="search" placeholder="Пошук за назвою…">
+  </div>
+
+  <p id="no-results" class="muted is-hidden">Нічого не знайдено.</p>
+
+  <div class="catalog-grid" id="catalog-grid">
+
+    <div class="card">
+      <div class="thumb"><img src="assets/tshirt.jpg" alt="Футболка Vetements"></div>
+      <div class="product-info">
+        <div class="title-row">
+          <h3 class="product-title">Футболка Vetements</h3>
+          <span class="new-flag" data-typing>Новинка!</span>
+        </div>
+        <p>Країна: Франція</p>
+        <p> Розміри: XS–XL</p>
+        <p>Матеріал: 100% бавовна</p>
+        <p class="price">Ціна: 43 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/hoodie.jpg" alt="Худі Vetements"></div>
+      <div class="product-info">
+        <div class="title-row">
+          <h3 class="product-title">Худі Vetements</h3>
+          <span class="new-flag" data-typing>Новинка!</span>
+        </div>
+        <p>Країна: Франція </p>
+        <p>Розміри: S–XL</p> 
+        <p> Матеріал: фліс/бавовна</p>
+        <p class="price">Ціна: 65 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/dress.jpg" alt="Сукня Maison Margiela"></div>
+      <div class="product-info">
+        <h3 class="product-title">Сукня Maison Margiela</h3>
+        <p>Країна: Франція</p>
+         <p>Розміри: 36–44</p>
+         <p>Матеріал: шовк</p>
+        <p class="price">Ціна: 59 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/jeans.jpg" alt="Джинси Vetements"></div>
+      <div class="product-info">
+        <h3 class="product-title">Джинси Vetements</h3>
+        <p>Країна: Франція</p>
+        <p>Розміри: 28–36</p>
+        <p>Матеріал: денім</p>
+        <p class="price">Ціна: 72 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/bag.jpg" alt="Сумка Maison Margiela"></div>
+      <div class="product-info">
+        <h3 class="product-title">Сумка Maison Margiela</h3>
+        <p>Країна: Франція</p>
+        <p>Матеріал: екошкіра </p>
+        <p>Фурнітура: металева</p>
+        <p class="price">Ціна: 94 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/jacket.jpg" alt="Жакет Vetements"></div>
+      <div class="product-info">
+        <h3 class="product-title">Жакет Vetements</h3>
+        <p>Країна: Франція</p>
+        <p>Розміри: 36–44</p>
+        <p>Матеріал: 100% бавовна</p>
+        <p class="price">Ціна: 73 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/shoes.jpg" alt=" Туфлі Celine"></div>
+      <div class="product-info">
+        <h3 class="product-title">Туфлі Celine</h3>
+        <p>Країна: Франція</p>
+        <p> Розміри: 36–44 </p>
+        <p>Матеріал: текстиль/гума</p>
+        <p class="price">Ціна: 75 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/glass.jpg" alt="Окуляри Brunello Cucinelli"></div>
+      <div class="product-info">
+        <h3 class="product-title">Окуляри Brunello Cucinelli</h3>
+        <p>Країна: Італія </p>
+        <p>Скло: полікарбонат </p>
+        <p>Оправа: метал/пластик</p>
+        <p class="price">Ціна: 31 000 грн</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb"><img src="assets/belt.jpg" alt="Ремінь Tom Ford"></div>
+      <div class="product-info">
+        <h3 class="product-title">Ремінь Tom Ford</h3>
+        <p> Матеріал: шкіра </p> 
+        <p>Пряжка: сталь </p> 
+        <p>Довжина: 90–120 см</p>
+        <p class="price">Ціна: 29 000 грн</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>© SmartShop13, 2025</footer>
+
+<script>
+(() => {
+  const input = document.getElementById('catalog-search');
+  const cards = Array.from(document.querySelectorAll('#catalog-grid .card'));
+  const names = new Map(cards.map(c => [c, (c.querySelector('.product-title')?.textContent || '').trim().toLowerCase()]));
+  const empty = document.getElementById('no-results');
+
+  function filter() {
+    const q = input.value.trim().toLowerCase();
+    let any = false;
+    cards.forEach(c => {
+      const hit = !q || names.get(c).includes(q);
+      c.classList.toggle('is-hidden', !hit);
+      if (hit) any = true;
+    });
+    empty.classList.toggle('is-hidden', any);
+  }
+
+  input.addEventListener('input', filter, { passive: true });
+})();
+</script>
+</body>
+</html>

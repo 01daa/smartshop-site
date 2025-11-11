@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartShop — Зворотний зв’язок</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main{display:flex;flex-direction:column;align-items:center}
+    .form-wrap{width:100%;max-width:700px;padding:40px 50px;box-sizing:border-box}
+    .contact-info{width:100%;max-width:700px;padding:40px 50px;box-sizing:border-box;margin-top:40px}
+    .consent{display:flex;align-items:center;gap:10px;margin-top:8px}
+    .consent input[type="checkbox"]{width:18px;height:18px}
+    .consent span{line-height:1.4}
+
+    .tooltip-wrap{position:relative;display:grid;gap:8px;align-items:start}
+    .details-field:hover,
+    .tooltip-wrap:focus-within .details-field{
+      background:var(--elev);
+      border-color:var(--primary);
+      box-shadow:0 0 0 6px var(--ring),0 10px 18px rgba(2,6,23,.12)
+    }
+    .tip{
+      position:absolute;
+      top:0;
+      left:calc(100% + 12px);
+      max-width:320px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:var(--surface);
+      color:var(--text);
+      box-shadow:var(--shadow);
+      font-size:13px;
+      line-height:1.35;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(0);
+      transition:opacity .18s ease,transform .18s ease
+    }
+    .tooltip-wrap:hover .tip,
+    .tooltip-wrap:focus-within .tip{opacity:1}
+    .tip::before{
+      content:"";
+      position:absolute;
+      left:-6px;top:14px;width:0;height:0;
+      border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:6px solid var(--border)
+    }
+    .tip::after{
+      content:"";
+      position:absolute;
+      left:-5px;top:14px;width:0;height:0;
+      border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:5px solid var(--surface)
+    }
+    @media (max-width:900px){
+      .tip{position:static;margin-top:6px;left:auto;top:auto}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-row">
+    <div class="logo"><img src="assets/logo.svg" alt="SmartShop"></div>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="reviews.html">Відгуки про товар</a>
+      <a href="feedback.html" class="active">Зворотний зв’язок</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section panel form-wrap">
+    <h1>Форма зворотного зв’язку</h1>
+    <p class="muted">Заповніть форму нижче, і ми зв’яжемось із вами найближчим часом.</p>
+
+    <form action="#" method="post" novalidate>
+      <fieldset>
+        <legend><b>Персональна інформація</b></legend>
+
+        <div class="field">
+          <label for="fullname">Прізвище та ім’я</label>
+          <input id="fullname" type="text" name="fullname" placeholder="Введіть ваше ім’я та прізвище" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="age">Вік</label>
+          <input id="age" type="number" name="age" min="10" max="120" placeholder="Введіть ваш вік" required>
+        </div>
+
+        <div class="field">
+          <label for="education">Освіта</label>
+          <select id="education" name="education" required>
+            <option value="" selected disabled>Оберіть рівень освіти</option>
+            <option>Повна</option>
+            <option>Неповна</option>
+            <option>Вища</option>
+            <option>Професійна</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="purpose">Мета зворотного зв’язку</label>
+        <select id="purpose" name="purpose" required>
+          <option value="" selected disabled>Оберіть мету</option>
+          <option>Співпраця</option>
+          <option>Скарга на порушення права власності</option>
+          <option>Пропозиція</option>
+          <option>Наявність помилки</option>
+        </select>
+      </div>
+
+      <div class="field tooltip-wrap">
+        <label for="details">Детально</label>
+        <textarea id="details" class="details-field" name="details" rows="5" maxlength="600" placeholder="Опишіть ситуацію або пропозицію..." required style="resize:none;max-height:200px;"></textarea>
+        <span class="tip" role="tooltip">Ваша думка для нас важлива! Конкретизуйте мету звернення, будь ласка.</span>
+        <small class="muted">* Максимум 400 символів</small>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" required>
+        <span>Погоджуюсь на обробку персональних даних</span>
+      </label>
+
+      <button type="submit" class="btn" style="margin-top:14px;">Надіслати</button>
+    </form>
+  </section>
+
+  <section class="section panel contact-info">
+    <h2>Наші контакти</h2>
+    <p class="muted">Якщо питання термінове — зв’яжіться з нами безпосередньо:</p>
+    <div style="margin-top:12px;line-height:1.7;">
+      <div>Телефон: <b>+380 77 777 77 77</b></div>
+      <div>Email: <b>support@smartshop13.example</b></div>
+      <div>Графік: <b>Пн–Пт 09:00–18:00</b></div>
+      <div>Адреса: <b>м. Київ</b></div>
+    </div>
+  </section>
+</main>
+
+<footer>© SmartShop13, 2025</footer>
+</body>
+</html>
